@@ -1,6 +1,5 @@
 const Aluno = require('../models/Aluno');
 
-// CREATE - Criar aluno
 exports.criarAluno = async (req, res) => {
   try {
     const novoAluno = await Aluno.create(req.body);
@@ -10,12 +9,10 @@ exports.criarAluno = async (req, res) => {
   }
 };
 
-// READ - Listar com filtros por Query Params (ex: ?idade=20)
 exports.listarAlunos = async (req, res) => {
   try {
     const filtros = { ...req.query };
 
-    // Se filtrarem por nome, faz uma busca parcial com Regex (não precisa ser exato)
     if (filtros.nome) {
       filtros.nome = { $regex: filtros.nome, $options: 'i' };
     }
@@ -27,7 +24,6 @@ exports.listarAlunos = async (req, res) => {
   }
 };
 
-// READ - Buscar único por ID
 exports.buscarPorId = async (req, res) => {
   try {
     const aluno = await Aluno.findById(req.params.id).populate('curso');
